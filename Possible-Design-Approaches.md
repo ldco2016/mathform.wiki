@@ -8,3 +8,5 @@ Those are not going to be editable by a user so we might think that we do not wa
 
 Below is a possible design:
 
+<img width="910" alt="Screen Shot 2021-01-01 at 9 51 44 AM" src="https://user-images.githubusercontent.com/13081018/103441917-02ced400-4c17-11eb-9d4e-b3b50b1425c3.png">
+

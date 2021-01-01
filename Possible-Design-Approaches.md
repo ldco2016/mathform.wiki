@@ -18,5 +18,15 @@ So I have some randomly generated numbers, I have the **Form Group** with that o
 
 So instead, I will have to create something called a Custom Validator:
 
+<img width="918" alt="Screen Shot 2021-01-01 at 5 22 21 PM" src="https://user-images.githubusercontent.com/13081018/103447826-f3bb4680-4c55-11eb-92f4-2f241c6e3e93.png">
+
+This Custom Validator might try to look at that Form Control and ensure that whatever I enter inside there is equal to the sume of `A + B`.
+
+When I start to think about the actual implementation of this validator, its pretty clear that to decide whether or not answer is correct, I would need to also get access to property `A` and property `B` off my component, because only by knowing those two numnbers there can I decide whether the entered answer is actually valid or not.
+
+Now this gets challenging because normally any custom validator I create will be pretty decoupled from a component. In other words, it will be challenging to allow this Custom Validator to see both the Form Control of the `answer` and the two randomly generated numbers that are properties on my equation component.
+
+Thats why this approach is more challenging in nature, getting access to those two randomly generated numbers inside this Custom Validator is not the easiest thing in the world. Instead I took a slightly different approach:
+
 
 

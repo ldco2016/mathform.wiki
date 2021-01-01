@@ -28,5 +28,15 @@ Now this gets challenging because normally any custom validator I create will be
 
 Thats why this approach is more challenging in nature, getting access to those two randomly generated numbers inside this Custom Validator is not the easiest thing in the world. Instead I took a slightly different approach:
 
+<img width="1010" alt="Screen Shot 2021-01-01 at 5 34 05 PM" src="https://user-images.githubusercontent.com/13081018/103447934-9e803480-4c57-11eb-9add-9f8849152c02.png">
+
+I am going to say that on my **Form Group** I am going to have these two extra Form Controls. I will have a Form Control for `Number 'A'` and for `Number 'B'`. Now a user is not going to actually edit these values, only myself as a developer will update those values when a user answers the question successfully.
+
+I am not going to take these two Form Controls inside of **Form Group** and bind then to any text input. No binding whatsoever. Only the answer of Form Control will be bound to some input that will be displayed to the user. The benefit to this approach is that I can now write a Custom Validator function to ensure that `A + B` equals `answer` and I can apply that to the entire form. So rather than trying to write some custom validator and apply it to just one Form Control I can write a Custom Validator that will apply to all the different builds or Form Controls on the **Form Group**. This approach was easier to implement.
+
+I created one **Form Group** and inside of it I made three different Form Controls. One will be called `A`, another one `B` and those will be two random numbers I generate and finally I am going to have a third one called `answer` and that is the Form Control that will govern whatever text the user is typing into the text input.
+
+
+
 
 

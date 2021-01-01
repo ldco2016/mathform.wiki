@@ -1,4 +1,4 @@
-After generating my new project I ran `cd mathdorm` and inside there ran `ng generate component equation`. That is my main form where I will be writing out equations.
+After generating my new project I ran `cd mathform` and inside there ran `ng generate component equation`. That is my main form where I will be writing out equations.
 
 I did a bit of setup inside the App component and the App module.
 

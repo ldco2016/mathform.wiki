@@ -10,3 +10,13 @@ Below is a possible design:
 
 <img width="910" alt="Screen Shot 2021-01-01 at 9 51 44 AM" src="https://user-images.githubusercontent.com/13081018/103441917-02ced400-4c17-11eb-9d4e-b3b50b1425c3.png">
 
+So the above is one possible design but perhaps it is not the best. You could make everything work with the above approach, but I took a different approach. I share this diagram to demonstrate one way you might try to approach this. I might take my equation component and assign it three different properties such as a **Form Group** and the **Form Group** would have one Form Control that I would call `answer` and the `answer` Form Control would be whatever the user types inside the input to the right.
+
+I might then have two other properties on that **Equation Component**. One called `A` and one called `B`. So the first number would be `A` and the second number would be `B`. 
+
+So I have some randomly generated numbers, I have the **Form Group** with that one Form Control, but as I start to think about how to decide whether or not the form is valid, in other words whether or not the user entered a correct answer, life gets challenging. How would I add in validation to ensure the user gets the correct answer inside the Form Control? There is no built-in validator inside of Angular that will allow me to validate the correct solution.
+
+So instead, I will have to create something called a Custom Validator:
+
+
+

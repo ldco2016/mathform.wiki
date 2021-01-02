@@ -42,4 +42,48 @@ Inside of `randomNumber` its generating and returning some random number that is
 
 Now on to the component template at: `src/app/equation/equation.component.html`, I added some form tags to print up the `a:`, `b:` values inside the template.
 
+```html
+<form [formGroup]="mathForm">
+ {{ mathForm.value.a }} + {{ mathForm.value.b }} = 
+</form>
+```
+Inside the `equation.component.ts` file I will add a getter method. A getter method is a function that will run some logic whenever someone tries to access a property on my class.
+
+```javascript
+import { Component, OnInit } from "@angular/core";
+import { FormGroup, FormControl } from "@angular/forms";
+import { MathValidators } from '../math-validators';
+
+@Component({
+  selector: "app-equation",
+  templateUrl: "./equation.component.html",
+  styleUrls: ["./equation.component.css"],
+})
+export class EquationComponent implements OnInit {
+  mathForm = new FormGroup(
+    {
+      a: new FormControl(this.randomNumber()),
+      b: new FormControl(this.randomNumber()),
+      answer: new FormControl(""),
+    },
+    [MathValidators.addition('answer', 'a', 'b')]
+  );
+
+  constructor() {}
+
+  get a() {
+    return this.mathForm.value.a;
+  }
+```
+Now if anyone ever tries to reference the property `a` on my component, the `return this.mathForm.value.a;` will be executed.
+
+Back inside my template now I could instead do the following:
+
+```html
+<form [formGroup]="mathForm">
+ {{ a }} + {{ b }} = 
+</form>
+```
+That is a reference to the `a` property that will run the getter method from above. Notice I did not add a parentheses afterwards, because its not a method we invoke, its simply a property I am referencing.
+
 

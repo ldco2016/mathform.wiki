@@ -1,0 +1,46 @@
+<img width="718" alt="Screen Shot 2021-01-01 at 1 05 52 AM" src="https://user-images.githubusercontent.com/13081018/103434927-8f54a480-4bcd-11eb-9a26-0d861cd1de25.png">
+
+The goal of the statistic feature at the bottom is to print out the average time taken per solution. So I need to start a timer whenever a person begins working on a solution and then divide that by the time it took to get the problem solved.
+
+At the very top of my `equation.component.ts` file I will declare a property called `secondsPerSolution` like so:
+
+```javascript
+import { Component, OnInit } from "@angular/core";
+import { FormGroup, FormControl } from "@angular/forms";
+import { delay, filter } from 'rxjs/operators';
+import { MathValidators } from '../math-validators';
+
+@Component({
+  selector: "app-equation",
+  templateUrl: "./equation.component.html",
+  styleUrls: ["./equation.component.css"],
+})
+export class EquationComponent implements OnInit {
+  secondsPerSolution = 0;
+  mathForm = new FormGroup(
+    {
+      a: new FormControl(this.randomNumber()),
+      b: new FormControl(this.randomNumber()),
+      answer: new FormControl(""),
+    },
+    [MathValidators.addition('answer', 'a', 'b')]
+  );
+```
+
+I will then immediately reference this thing and print it out inside my template file:
+
+```html
+<form [formGroup]="mathForm">
+  {{ a }} + {{ b }} = <input formControlName="answer" />
+</form>
+
+{{secondsPerSolution | number: '1.1-3'}}
+
+<hr />
+<div>Form is valid: {{ mathForm.valid }}</div>
+<div>Form values: {{ mathForm.value | json }}</div>
+<div>Form errors: {{ mathForm.errors | json }}</div>
+```
+
+When I save this I will see 0.0 like so:
+

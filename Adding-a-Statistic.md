@@ -67,6 +67,7 @@ ngOnInit() {
     });
   }
 ```
+Now when I try to solve as quickly as possible I see how many seconds it takes me:
 
-
+<img width="323" alt="Screen Shot 2021-01-03 at 6 58 46 AM" src="https://user-images.githubusercontent.com/13081018/103479161-654bdf80-4d91-11eb-9b9e-70546237febf.png">
 

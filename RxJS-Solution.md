@@ -69,4 +69,149 @@ interval(1000).pipe(
 ```
 This will instantly flow through any `pipe` and come out the other end through any subscription. Additionally, whatever `value` is returned is going to be used as the accumulator argument the next time this thing is executed. So if I visualize this:
 
+<img width="1438" alt="Screen Shot 2021-01-03 at 8 08 58 AM" src="https://user-images.githubusercontent.com/13081018/103480658-186d0680-4d9b-11eb-81c9-c07a46febff4.png">
+
+So thats how the `scan` operator works, very similar to `reduce()`, but unlike `reduce()` this is going to emit every intermediate value it calculates whereas `reduce()` only emits a value once the original observable has been completed.
+
+Back inside my editor I will import the `scan` operator like so:
+
+```javascript
+import { Component, OnInit } from "@angular/core";
+import { FormGroup, FormControl } from "@angular/forms";
+import { delay, filter, scan } from 'rxjs/operators';
+import { MathValidators } from '../math-validators';
+```
+Inside my `pipe`, right after `delay()` I will add in a call to `scan` like so:
+
+```javascript
+ngOnInit() {
+    const startTime = new Date();
+    let numberSolved = 0;
+
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300), scan((acc, value) => {
+      return {
+        numberSolved: acc.numberSolved + 1,
+        startTime: acc.startTime
+      };
+    }, { numberSolved: 0, startTime: new Date() })).subscribe(() => {
+      numberSolved++;
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+```
+Notice I did not use the `value` at all, its because I dont really care about the `value`, its just a string that says `VALID`, in fact I dont even have to list it out:
+
+```javascript
+ngOnInit() {
+    const startTime = new Date();
+    let numberSolved = 0;
+
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300), scan((acc) => {
+      return {
+        numberSolved: acc.numberSolved + 1,
+        startTime: acc.startTime
+      };
+    }, { numberSolved: 0, startTime: new Date() })).subscribe(() => {
+      numberSolved++;
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+```
+Now this object `{ numberSolved: 0, startTime: new Date() }` will be updated constantly and then eventually flow on down to the `subscribe()` where I can take the value of that object. I can pass in `value` to `subscribe()` or destructure out the two properties I care about:
+
+```javascript
+ngOnInit() {
+    const startTime = new Date();
+    let numberSolved = 0;
+
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300), scan((acc) => {
+      return {
+        numberSolved: acc.numberSolved + 1,
+        startTime: acc.startTime
+      };
+    }, { numberSolved: 0, startTime: new Date() })).subscribe(({ numberSolved, startTime }) => {
+      numberSolved++;
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+```
+Now I dont need to do the incrementer because I have already incremented `numberSolved` back inside of scan like so:
+
+```javascript
+ngOnInit() {
+    const startTime = new Date();
+    let numberSolved = 0;
+
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300), scan((acc) => {
+      return {
+        numberSolved: acc.numberSolved + 1,
+        startTime: acc.startTime
+      };
+    }, { numberSolved: 0, startTime: new Date() })).subscribe(({ numberSolved, startTime }) => {
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+```
+Everything else is good. I can also delete the two variables I declared at the top of `ngOnInit`:
+
+```javascript
+ngOnInit() {
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300), scan((acc) => {
+      return {
+        numberSolved: acc.numberSolved + 1,
+        startTime: acc.startTime
+      };
+    }, { numberSolved: 0, startTime: new Date() })).subscribe(({ numberSolved, startTime }) => {
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+
+  randomNumber() {
+    return Math.floor(Math.random() * 10);
+  }
+```
+
+
+
+
 

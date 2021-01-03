@@ -44,3 +44,29 @@ I will then immediately reference this thing and print it out inside my template
 
 When I save this I will see 0.0 like so:
 
+<img width="334" alt="Screen Shot 2021-01-03 at 6 52 18 AM" src="https://user-images.githubusercontent.com/13081018/103479056-6c262280-4d90-11eb-9fae-d972bee743dc.png">
+
+Now I will add in some code to ensure everytime a user solves a problem, I update that value with some new calculation like so:
+
+```javascript
+ngOnInit() {
+    const startTime = new Date();
+    let numberSolved = 0;
+
+    this.mathForm.statusChanges.pipe(filter(value => value === 'VALID'), delay(300)).subscribe(() => {
+      numberSolved++;
+      this.secondsPerSolution = (
+        new Date().getTime() - startTime.getTime()
+      ) / numberSolved / 1000;
+
+      this.mathForm.setValue({
+        a: this.randomNumber(),
+        b: this.randomNumber(),
+        answer: ''
+      });
+    });
+  }
+```
+
+
+

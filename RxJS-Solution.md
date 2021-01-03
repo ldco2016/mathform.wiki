@@ -25,7 +25,7 @@ Thats how `interval` works. Lets now take a look at how `scan` works:
 const { interval } = Rx;
 const { scan } = RxOperators;
 
-interval(1000),pipe(
+interval(1000).pipe(
 	scan(() => {
     
   })
@@ -37,7 +37,7 @@ interval(1000),pipe(
 const { interval } = Rx;
 const { scan } = RxOperators;
 
-interval(1000),pipe(
+interval(1000).pipe(
 	scan(() => {
     
   }, 0)
@@ -49,7 +49,7 @@ The default value of `0` is known as an accumulator or `acc` for short:
 const { interval } = Rx;
 const { scan } = RxOperators;
 
-interval(1000),pipe(
+interval(1000).pipe(
 	scan((acc, ) => {
     
   }, 0)
@@ -61,7 +61,7 @@ The next value is what is currently flowing through the pipe simply called `valu
 const { interval } = Rx;
 const { scan } = RxOperators;
 
-interval(1000),pipe(
+interval(1000).pipe(
 	scan((acc, value) => {
     return acc + value;
   }, 0)
